@@ -1,0 +1,13 @@
+[package]
+name = "rail-input"
+description = "Platform-agnostic input: raw device state, bindings, action states."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+
+[lints]
+workspace = true

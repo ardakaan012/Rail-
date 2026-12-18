@@ -1,0 +1,18 @@
+# Coin: spins, and when a player comes close it emits "collected" and removes itself.
+extends Node3D
+
+signal collected(value: int)
+
+@export var value: int = 1
+@export var pickup_radius: float = 1.0
+
+func ready():
+    add_to_group("coins")
+
+func update(delta):
+    rotation_degrees.y += 180 * delta
+    for player in get_tree_group("player"):
+        if player.global_position.distance_to(global_position) < pickup_radius:
+            collected.emit(value)
+            queue_free()
+            return

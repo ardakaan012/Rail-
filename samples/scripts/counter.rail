@@ -1,0 +1,14 @@
+# Coin counter: connects to every coin's "collected" signal and keeps a total.
+# The total is printed to the Output panel and shown in this node's name.
+extends Node
+
+var total := 0
+
+func ready():
+    for coin in get_tree_group("coins"):
+        coin.connect("collected", self, "on_collected")
+    print("Coins: ", total)
+
+func on_collected(value: int):
+    total += value
+    print("Coins: ", total)

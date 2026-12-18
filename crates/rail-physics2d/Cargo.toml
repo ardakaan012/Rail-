@@ -1,0 +1,13 @@
+[package]
+name = "rail-physics2d"
+description = "Rail 2D physics: circles and boxes, impulse solver, sensors, raycasts, joints, platformer controller."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+
+[lints]
+workspace = true

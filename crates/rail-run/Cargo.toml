@@ -1,0 +1,29 @@
+[package]
+name = "rail-run"
+description = "Runs a scene or project in a game window. The editor's Play button starts this program."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rail-run"
+path = "src/main.rs"
+
+[dependencies]
+rail-app = { path = "../rail-app" }
+rail-input = { path = "../rail-input" }
+rail-runtime = { path = "../rail-runtime" }
+rail-ui = { path = "../rail-ui" }
+rail-math = { path = "../rail-math" }
+rail-raster = { path = "../rail-raster" }
+rail-render = { path = "../rail-render" }
+rail-scene = { path = "../rail-scene" }
+rail-assets = { path = "../rail-assets" }
+
+[features]
+default = ["window"]
+window = ["rail-runtime/window"]
+
+[lints]
+workspace = true

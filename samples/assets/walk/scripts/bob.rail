@@ -1,0 +1,6 @@
+// Floats the beacon up and down above the goal.
+fn process(dt: f32) {
+    let mut p = pos();
+    p.y = 2.5 + (time() * 2.0).sin() * 0.4;
+    set_pos(p);
+}

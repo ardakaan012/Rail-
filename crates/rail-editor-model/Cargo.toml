@@ -1,0 +1,18 @@
+[package]
+name = "rail-editor-model"
+description = "Rail editor: scene editing logic (tree edits, properties, undo/redo, save/load) with no UI code, so it can be tested anywhere."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+rail-render = { path = "../rail-render" }
+rail-scene = { path = "../rail-scene" }
+rail-assets = { path = "../rail-assets" }
+rail-raster = { path = "../rail-raster" }
+rail-script = { path = "../rail-script" }
+
+[lints]
+workspace = true

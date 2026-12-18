@@ -1,0 +1,12 @@
+[package]
+name = "rail-core"
+description = "Dependency-free foundation: fixed timestep, frame stats, pools, performance controls."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

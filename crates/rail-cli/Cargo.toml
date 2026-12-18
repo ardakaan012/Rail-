@@ -1,0 +1,16 @@
+[package]
+name = "rail-cli"
+description = "The `rail` command-line tool: check, purity scan, run, bench (new/build/export later)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rail"
+path = "src/main.rs"
+
+[dependencies]
+
+[lints]
+workspace = true

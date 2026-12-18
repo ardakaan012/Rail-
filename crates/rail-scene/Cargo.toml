@@ -1,0 +1,18 @@
+[package]
+name = "rail-scene"
+description = "Rail scene layer: node tree, transforms, signals, prefabs, text maps, scene files (RON), mesh library, level builder, grid navigation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+rail-core = { path = "../rail-core" }
+rail-render = { path = "../rail-render" }
+rail-raster = { path = "../rail-raster" }
+rail-physics = { path = "../rail-physics" }
+rail-assets = { path = "../rail-assets" }
+
+[lints]
+workspace = true

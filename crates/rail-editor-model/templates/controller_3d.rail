@@ -1,0 +1,21 @@
+# Template: Player controller (3D)
+# About: Moves the node on the ground with W A S D or the arrow keys, stopping at other objects.
+extends Node3D
+
+@export var speed: float = 4.0  # meters per second
+
+func ready():
+    add_to_group("player")
+
+func update(delta):
+    var move := Vec3(0, 0, 0)
+    if Input.is_action_pressed("move_left") or Input.is_action_pressed("turn_left"):
+        move.x -= 1
+    if Input.is_action_pressed("move_right") or Input.is_action_pressed("turn_right"):
+        move.x += 1
+    if Input.is_action_pressed("move_forward") or Input.is_action_pressed("look_up"):
+        move.z -= 1
+    if Input.is_action_pressed("move_back") or Input.is_action_pressed("look_down"):
+        move.z += 1
+    if move.length() > 0:
+        move_and_collide(move.normalized() * speed * delta)

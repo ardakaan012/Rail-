@@ -1,0 +1,57 @@
+[workspace]
+resolver = "2"
+exclude = ["crates/rail-render-wgpu"]
+members = [
+    "crates/rail-math",
+    "crates/rail-input",
+    "crates/rail-core",
+    "crates/rail-app",
+    "crates/rail-audio",
+    "crates/rail-assets",
+    "crates/rail-ui",
+    "crates/rail-cli",
+    "crates/rail-camera",
+    "crates/rail-scene",
+    "crates/rail-render",
+    "crates/rail-raster",
+    "crates/rail-physics",
+    "crates/rail-physics2d",
+    "crates/rail-script",
+    "crates/rail-runtime",
+    "crates/rail-legacy-editor",
+    "crates/rail-editor",
+    "crates/rail-editor-model",
+    "crates/rail-fx",
+    "crates/rail-platform",
+    "crates/rail-run",
+    "samples",
+    "games/extraction",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.82"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Math-heavy code: these lints fight readable formulas.
+many_single_char_names = "allow"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = 1          # symbols for profilers, no runtime cost
+panic = "abort"
+
+# Fast debug builds that still run the demo at playable speed.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev]
+opt-level = 1

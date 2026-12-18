@@ -1,0 +1,13 @@
+[package]
+name = "rail-audio"
+description = "Rail audio: sound ids, AudioBackend trait, null backend (real device backends later)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+
+[lints]
+workspace = true

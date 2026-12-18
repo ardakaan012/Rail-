@@ -1,0 +1,16 @@
+[package]
+name = "rail-fx"
+description = "Cheap pooled effects: particles, decals, vertex-color stains, debris, part damage. Gore preset by default."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+rail-core = { path = "../rail-core" }
+rail-raster = { path = "../rail-raster" }
+rail-physics = { path = "../rail-physics" }
+
+[lints]
+workspace = true

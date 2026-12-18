@@ -1,0 +1,25 @@
+[package]
+name = "rail-editor"
+description = "Rail editor: a Godot-style editor built with eframe/egui. The engine and games run without it."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rail-editor"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned so the API used here is exactly the one that was written against.
+eframe = { version = "=0.31.1", features = ["persistence"] }
+rail-editor-model = { path = "../rail-editor-model" }
+rail-scene = { path = "../rail-scene" }
+rail-math = { path = "../rail-math" }
+rail-render = { path = "../rail-render" }
+rail-assets = { path = "../rail-assets" }
+rail-script = { path = "../rail-script" }
+rail-input = { path = "../rail-input" }
+
+[lints]
+workspace = true

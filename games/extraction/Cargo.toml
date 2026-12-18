@@ -1,0 +1,34 @@
+[package]
+name = "extraction"
+description = "Sample game #1 on the Rail engine: tactical sandbox extraction shooter."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "extraction"
+path = "src/main.rs"
+
+[dependencies]
+rail-ui = { path = "../../crates/rail-ui" }
+rail-audio = { path = "../../crates/rail-audio" }
+rail-math = { path = "../../crates/rail-math" }
+rail-input = { path = "../../crates/rail-input" }
+rail-core = { path = "../../crates/rail-core" }
+rail-app = { path = "../../crates/rail-app" }
+rail-camera = { path = "../../crates/rail-camera" }
+rail-scene = { path = "../../crates/rail-scene" }
+rail-raster = { path = "../../crates/rail-raster" }
+rail-physics = { path = "../../crates/rail-physics" }
+rail-fx = { path = "../../crates/rail-fx" }
+rail-platform = { path = "../../crates/rail-platform" }
+rail-assets = { path = "../../crates/rail-assets" }
+rail-render = { path = "../../crates/rail-render" }
+
+[features]
+default = ["window"]
+window = ["rail-app/window"]
+
+[lints]
+workspace = true

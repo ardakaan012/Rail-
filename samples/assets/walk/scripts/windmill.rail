@@ -1,0 +1,10 @@
+// Spins the windmill blades. Edit while the sample runs: it hot-reloads.
+let mut speed: f32 = 1.2;
+
+fn ready() {
+    println!("windmill turning at {speed}");
+}
+
+fn process(dt: f32) {
+    set_rot_y(rot_y() + speed * dt);
+}

@@ -1,0 +1,19 @@
+[package]
+name = "rail-script"
+description = "Rail scripting: Rust node plugins and Rail Script, a small safe interpreted language."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+rail-input = { path = "../rail-input" }
+rail-scene = { path = "../rail-scene" }
+rail-assets = { path = "../rail-assets" }
+
+[dev-dependencies]
+rail-render = { path = "../rail-render" }
+
+[lints]
+workspace = true

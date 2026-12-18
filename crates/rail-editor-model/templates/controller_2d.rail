@@ -1,0 +1,22 @@
+# Template: Player controller (2D)
+# About: Moves a 2D node with W A S D or the arrow keys.
+extends Node2D
+
+# In 2D, x grows to the right and y grows downwards (in pixels).
+@export var speed: float = 300.0  # pixels per second
+
+func ready():
+    add_to_group("player")
+
+func update(delta):
+    var move := Vec2(0, 0)
+    if Input.is_action_pressed("move_left") or Input.is_action_pressed("turn_left"):
+        move.x -= 1
+    if Input.is_action_pressed("move_right") or Input.is_action_pressed("turn_right"):
+        move.x += 1
+    if Input.is_action_pressed("move_forward") or Input.is_action_pressed("look_up"):
+        move.y -= 1
+    if Input.is_action_pressed("move_back") or Input.is_action_pressed("look_down"):
+        move.y += 1
+    if move.length() > 0:
+        position += move.normalized() * speed * delta

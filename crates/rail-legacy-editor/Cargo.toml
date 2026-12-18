@@ -1,0 +1,30 @@
+[package]
+name = "rail-legacy-editor"
+description = "Rail scene editor on the engine's own UI: scene tree, inspector, gizmos, assets, console, profiler, play/stop, undo/redo."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rail-legacy-editor"
+path = "src/main.rs"
+
+[dependencies]
+rail-app = { path = "../rail-app" }
+rail-assets = { path = "../rail-assets" }
+rail-core = { path = "../rail-core" }
+rail-input = { path = "../rail-input" }
+rail-math = { path = "../rail-math" }
+rail-raster = { path = "../rail-raster" }
+rail-render = { path = "../rail-render" }
+rail-scene = { path = "../rail-scene" }
+rail-script = { path = "../rail-script" }
+rail-ui = { path = "../rail-ui" }
+
+[features]
+default = ["window"]
+window = ["rail-app/window"]
+
+[lints]
+workspace = true

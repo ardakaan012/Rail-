@@ -1,0 +1,33 @@
+[package]
+name = "samples"
+description = "Rail engine samples: cube, cube stress, camera + physics test level, scene-tree orbits, 2D platformer, 3D walk from a scene file."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rail-samples"
+path = "src/main.rs"
+
+[dependencies]
+rail-ui = { path = "../crates/rail-ui" }
+rail-render = { path = "../crates/rail-render" }
+rail-math = { path = "../crates/rail-math" }
+rail-raster = { path = "../crates/rail-raster" }
+rail-physics = { path = "../crates/rail-physics" }
+rail-platform = { path = "../crates/rail-platform" }
+rail-input = { path = "../crates/rail-input" }
+rail-core = { path = "../crates/rail-core" }
+rail-app = { path = "../crates/rail-app" }
+rail-camera = { path = "../crates/rail-camera" }
+rail-scene = { path = "../crates/rail-scene" }
+rail-physics2d = { path = "../crates/rail-physics2d" }
+rail-runtime = { path = "../crates/rail-runtime" }
+
+[features]
+default = ["window"]
+window = ["rail-app/window", "rail-runtime/window"]
+
+[lints]
+workspace = true

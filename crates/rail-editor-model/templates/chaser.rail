@@ -1,0 +1,24 @@
+# Template: Enemy AI (chase the player)
+# About: Walks toward the node in the "player" group and emits a signal when it gets close.
+extends Node3D
+
+signal caught_player
+
+@export var speed: float = 2.0
+@export var stop_distance: float = 1.2
+
+func ready():
+    add_to_group("enemies")
+
+func update(delta):
+    var players = get_tree_group("player")
+    if players.size() == 0:
+        return
+    var target: Vec3 = players[0].global_position
+    var to_target: Vec3 = target - global_position
+    to_target.y = 0
+    if to_target.length() > stop_distance:
+        look_at(target)
+        move_and_collide(to_target.normalized() * speed * delta)
+    else:
+        caught_player.emit()

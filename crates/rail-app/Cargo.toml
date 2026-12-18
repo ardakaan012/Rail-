@@ -1,0 +1,23 @@
+[package]
+name = "rail-app"
+description = "Rail application layer: frame loop, command line, Engine wrapper, Scene trait."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-ui = { path = "../rail-ui" }
+rail-assets = { path = "../rail-assets" }
+rail-math = { path = "../rail-math" }
+rail-input = { path = "../rail-input" }
+rail-core = { path = "../rail-core" }
+rail-raster = { path = "../rail-raster" }
+rail-platform = { path = "../rail-platform" }
+
+[features]
+window = ["rail-platform/window"]
+window-minifb = ["rail-platform/window-minifb"]
+
+[lints]
+workspace = true

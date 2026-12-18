@@ -1,0 +1,11 @@
+# Template: Empty
+# About: The lifecycle functions every script can have, ready to fill in.
+extends Node
+
+# Called once, when the node enters the game.
+func ready():
+    pass
+
+# Called every frame. `delta` is the time since the last frame, in seconds.
+func update(delta):
+    pass

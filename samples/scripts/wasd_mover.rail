@@ -1,0 +1,26 @@
+# WASD player: moves on the ground, stops at walls (other mesh boxes).
+extends Node3D
+
+@export var speed: float = 4.0
+@export var jump_height: float = 1.5
+
+var vertical := 0.0
+
+func update(delta):
+    var move := Vec3(0, 0, 0)
+    if Input.is_action_pressed("move_left"):
+        move.x -= 1
+    if Input.is_action_pressed("move_right"):
+        move.x += 1
+    if Input.is_action_pressed("move_forward"):
+        move.z -= 1
+    if Input.is_action_pressed("move_back"):
+        move.z += 1
+    if move.length() > 0:
+        move_and_collide(move.normalized() * speed * delta)
+
+func input(event):
+    if event.action == "jump" and event.pressed:
+        position.y += jump_height
+        await wait(0.3)
+        position.y -= jump_height

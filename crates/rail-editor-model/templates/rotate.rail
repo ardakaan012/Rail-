@@ -1,0 +1,11 @@
+# Template: Rotate
+# About: Spins the node. Its speed shows in the Inspector.
+extends Node3D
+
+# Degrees per second. Change it in the Inspector, or here and save (Ctrl+S):
+# a running game updates at once.
+@export_range(0, 720, 1) var speed: float = 90.0
+
+func update(delta):
+    # `delta` is the time since the last frame, in seconds.
+    rotation_degrees.y += speed * delta

@@ -1,0 +1,14 @@
+[package]
+name = "rail-camera"
+description = "Reusable camera rig: switchable camera modes with smooth blending and per-mode input mapping."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-math = { path = "../rail-math" }
+rail-input = { path = "../rail-input" }
+
+[lints]
+workspace = true

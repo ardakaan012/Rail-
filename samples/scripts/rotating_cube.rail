@@ -1,0 +1,8 @@
+# Rotating cube: attach to a MeshInstance3D.
+extends Node3D
+
+@export_range(0, 720, 1) var speed: float = 90.0   # degrees per second
+@export var axis := Vec3(0, 1, 0)
+
+func update(delta):
+    rotation_degrees += axis * speed * delta

@@ -1,0 +1,13 @@
+[package]
+name = "rail-ui"
+description = "Rail UI: software canvas (rects, 3x5 bitmap font), stack text buffers. Widgets later."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+
+[lints]
+workspace = true

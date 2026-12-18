@@ -1,0 +1,15 @@
+[package]
+name = "rail-assets"
+description = "Rail assets: typed handles, RON/JSON data files, importers (PNG, OBJ, glTF, WAV), hot reload."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rail-core = { path = "../rail-core" }
+rail-math = { path = "../rail-math" }
+rail-render = { path = "../rail-render" }
+
+[lints]
+workspace = true
